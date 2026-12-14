@@ -4,8 +4,15 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-from app.database.base import Base
+
 from app.core.config import settings
+from app.modules.permisions_role.models.role import Role
+from app.modules.permisions_role.models.permission import Permission
+from app.modules.users.models.user import User
+from app.modules.todo.models.todo import Todo
+from app.modules.permisions_role.models.permission_role import permissions_roles
+from app.database.base import Base
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
