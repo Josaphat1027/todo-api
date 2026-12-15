@@ -6,10 +6,10 @@ from fastapi import Request
 logger = logging.getLogger(__name__)
 
 
-def execution_time_middleware(request: Request, call_next):
+async def execution_time_middleware(request: Request, call_next):
     start_time = time.perf_counter()
 
-    response =  call_next(request)
+    response =  await call_next(request)
 
     process_time = time.perf_counter() - start_time
     process_time_ms = process_time * 1000

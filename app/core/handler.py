@@ -1,10 +1,9 @@
 import logging
-
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError,  ResponseValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
-
+from fastapi import FastAPI
 from app.core.exceptions import AppException
 
 
@@ -41,7 +40,7 @@ def validation_exception_handler(
     )
 
 
-def response_validation_exception_handler(
+def response_exception_handler(
 
     request: Request,
 
@@ -112,3 +111,13 @@ def global_exception_handler(
             }
         }
     )
+
+
+
+
+def register_handler(app: FastAPI) -> None:
+    app.add_exception_handler(AppException,app_exception_handler)
+    app.add_exception_handler(RequestValidationError,validation_exception_handler)
+    app.add_exception_handler(ResponseValidationError,response_exception_handler)
+    app.add_exception_handler(StarletteHTTPException,http_exception_handler)
+    app.add_exception_handler(Exception,global_exception_handler)

@@ -23,8 +23,17 @@ LOGGING_CONFIG = {
             "formatter": "standard",
             "stream": "ext://sys.stdout"
         }
+    },
+    "root": {
+
+        "level": "INFO",
+
+        "handlers": ["console"]
+
     }
+
 }
+
 
 
 def setup_logging():
