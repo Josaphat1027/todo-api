@@ -11,13 +11,14 @@ logger = logging.getLogger(__name__)
 
 
 def app_exception_handler(
+        request: Request,
     exc: AppException
 ):
     return JSONResponse(
-        status_code=exc.status_code,
+        status_code= exc.code_status,
         content={
             "error": {
-                "code": exc.error_code,
+                "code": exc.code_error,
                 "message": exc.message
             }
         }
@@ -25,7 +26,7 @@ def app_exception_handler(
 
 
 def validation_exception_handler(
-  
+  request: Request,
     exc: RequestValidationError
 ):
     return JSONResponse(
@@ -77,7 +78,7 @@ def response_exception_handler(
     )
 
 
-def http_exception_handler(
+def http_exception_handler(request: Request,
     exc: StarletteHTTPException
 ):
     return JSONResponse(

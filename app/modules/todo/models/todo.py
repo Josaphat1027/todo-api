@@ -1,8 +1,12 @@
+from typing import TYPE_CHECKING
 from sqlalchemy import String, Integer, DateTime, func, ForeignKey, Boolean, CheckConstraint, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.base import Base
 import uuid
 from datetime import datetime
+if TYPE_CHECKING:
+    from app.modules.users.models.user import User
+
 
 class Todo(Base):
     __tablename__ = "todos"
@@ -18,5 +22,6 @@ class Todo(Base):
         CheckConstraint("priority >= 1 AND priority <= 5", name="ck_priority_range"),
     )
     user: Mapped["User"] = relationship(
+        "User",
         back_populates="todos"
     )
