@@ -13,7 +13,7 @@ from pydantic import (
 class UserCreate(BaseModel):
     name: str = Field(min_length=2, max_length=200)
     email: EmailStr
-    password: str
+    hashed_password: str
 
     @field_validator("name", "email", mode="before")
     @classmethod
