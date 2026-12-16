@@ -53,4 +53,10 @@ class ExpiredTokenException(AppException):
             code_error="EXPIRED_TOKEN",
         )
 
-        
+class UserNotFoundException(AppException):
+     def __init__(self, message: str = "Utilisateur non trouvé") -> None:
+            super().__init__(
+                message=message,
+                code_status=404,
+                code_error="USER_NOT_FOUND",
+            )

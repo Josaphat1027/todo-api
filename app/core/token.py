@@ -2,7 +2,6 @@ from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 from uuid import UUID
 import jwt
-from jwt.exceptions import InvalidTokenError, ExpiredSignatureError
 from app.modules.users.exceptions import InvalidTokenException, ExpiredTokenException, InvalidCredentialsException
 
 from app.core.config import settings
@@ -30,7 +29,7 @@ def create_access_token(user_id: UUID) -> str:
     )
 
 
-def create_refresh_token(user_id: UUID) -> str:
+def create_refresh_token(user_id: UUID) -> tuple:
 
     now = datetime.now(timezone.utc)
 
@@ -44,14 +43,16 @@ def create_refresh_token(user_id: UUID) -> str:
         "jti": str(uuid4())
     }
 
-    return jwt.encode(
+    token = jwt.encode(
         payload,
         settings.JWT_SECRET_KEY,
         algorithm=settings.JWT_ALGORITHM
     )
 
+    return payload["exp"],token
 
-def decode_token(token: str, expected_type: str) -> dict:
+
+def decode_token(token: str, expected_type: str) -> UUID:
     try:
         payload = jwt.decode(
             token,
@@ -70,25 +71,22 @@ def decode_token(token: str, expected_type: str) -> dict:
             raise InvalidCredentialsException()
         return user_id
 
-    except ExpiredSignatureError:
+    except jwt.ExpiredSignatureError:
         raise ExpiredTokenException()
-    except InvalidTokenError:
+    except jwt.InvalidTokenError:
         raise InvalidTokenException()
     
 
 
-def renew_access_token(refresh_token: str) -> str:
-    payload = decode_token(
+def renew_access_token(refresh_token: str|None) -> str:
+    if not refresh_token:
+        raise InvalidCredentialsException()
+    user_id = decode_token(
         refresh_token,
         expected_type="refresh"
     )
     
-    user_id = payload.get("sub")
     if not user_id:
-        raise InvalidCredentialsException()
-    try:
-        user_id = UUID(user_id)
-    except ValueError:
         raise InvalidCredentialsException()
   
     return create_access_token(user_id)
