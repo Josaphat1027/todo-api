@@ -9,3 +9,5 @@ def get_user_role(db: Session) -> int:
     )
     result = db.execute(stmt)
     return result.scalar_one_or_none()
+
+
