@@ -6,7 +6,7 @@ from datetime import datetime
 import uuid
 from app.database.base import Base
 if TYPE_CHECKING:
-    from app.modules.permisions_role.models.role import Role  
+    from app.modules.permissions_role.models.role import Role  
     from app.modules.todo.models.todo import Todo
 
 
@@ -27,8 +27,7 @@ class User(Base):
     
     todos : Mapped[list["Todo"]] = relationship(
         "Todo",
-        back_populates="user"
+        back_populates="user",
+        cascade="all, delete-orphan"
     )
 
-
-    

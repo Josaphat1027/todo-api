@@ -19,22 +19,6 @@ class InvalidCredentialsException(AppException):
 
 
 
-class ForbiddenException(AppException):
-    def __init__(self, message: str = "Accès refusé à cette ressource.") -> None:
-        super().__init__(
-            message=message,
-            code_status=403,
-            code_error="FORBIDDEN",
-        )
-
-
-class ResourceNotFoundException(AppException):
-    def __init__(self, message: str = "Ressource introuvable.") -> None:
-        super().__init__(
-            message=message,
-            code_status=404,
-            code_error="RESOURCE_NOT_FOUND",
-        )
 
 class InvalidTokenException(AppException):
     def __init__(self, message: str = "Token invalide.") -> None:

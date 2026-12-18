@@ -1,5 +1,5 @@
 from sqlalchemy import select
-from app.modules.permisions_role.models.role import Role
+from app.modules.permissions_role.models.role import Role
 from sqlalchemy.orm import Session
 
 

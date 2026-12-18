@@ -45,3 +45,10 @@ class UserResponse(BaseModel):
     email: EmailStr
     created_at: datetime
     updated_at: datetime | None = None
+
+
+
+class UserRoleResponse(BaseModel):
+    name: str
+    role: str
+

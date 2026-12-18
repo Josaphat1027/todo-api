@@ -4,7 +4,7 @@ from app.modules.users.models.user import User
 from app.modules.users.repositories import user_repositories
 from app.modules.users.exceptions import EmailAlreadyExistsException
 from app.modules.users.schema.user import UserCreate
-from app.modules.permisions_role.repositories.roles import get_user_role
+from app.modules.permissions_role.repositories.roles import get_user_role
 
 def register_user(db: Session, data: UserCreate) -> User:
 

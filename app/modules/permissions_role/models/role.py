@@ -3,9 +3,9 @@ from sqlalchemy import Integer, String, func, DateTime
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 from app.database.base import Base
 from datetime import datetime
-from app.modules.permisions_role.models.permission_role import permissions_roles
+from app.modules.permissions_role.models.permission_role import permissions_roles
 if TYPE_CHECKING:
-    from app.modules.permisions_role.models.permission import Permission
+    from app.modules.permissions_role.models.permission import Permission
     from app.modules.users.models.user import User
 
 class Role(Base):
