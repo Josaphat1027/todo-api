@@ -17,7 +17,7 @@ class Todo(Base):
     priority: Mapped[int] = mapped_column(Integer, nullable=False ,server_default="1")
     completed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_onupdate=func.now(), nullable=True)
+    updated_at: Mapped[datetime|None] = mapped_column(DateTime(timezone=True), server_onupdate=func.now(), nullable=True)
     __table_args__=(
         CheckConstraint("priority >= 1 AND priority <= 5", name="ck_priority_range"),
     )

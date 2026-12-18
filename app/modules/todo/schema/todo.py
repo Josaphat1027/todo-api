@@ -46,4 +46,4 @@ class TodoResponse(BaseModel):
     priority: int
     completed: bool
     created_at: datetime
-    updated_at: datetime | None = None
+    updated_at: datetime | None 

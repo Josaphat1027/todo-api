@@ -21,16 +21,9 @@ def get_current_user(
 
     token = credentials.credentials
 
-    payload = decode_token(token, "access")
-
-    user_id = payload.get("sub")
+    user_id = decode_token(token, "access")
 
     if not user_id:
-        raise InvalidTokenException()
-
-    try:
-        user_id = UUID(user_id)
-    except (ValueError, TypeError):
         raise InvalidTokenException()
 
     user = user_repositories.get_user_by_id(
